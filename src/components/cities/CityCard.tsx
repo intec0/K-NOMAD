@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { ThumbsUp, ThumbsDown, MapPin, Wallet, TreePine, Calendar } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -60,17 +61,19 @@ export default function CityCard({ city }: CityCardProps) {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
       {/* City Image */}
-      <div className="aspect-[4/3] relative bg-gradient-to-br from-blue-400 to-blue-600">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h3 className="text-4xl font-bold text-white">{city.name}</h3>
+      <Link href={`/cities/${city.id}`}>
+        <div className="aspect-[4/3] relative bg-gradient-to-br from-blue-400 to-blue-600 cursor-pointer hover:opacity-90 transition-opacity">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <h3 className="text-4xl font-bold text-white">{city.name}</h3>
+          </div>
+          <div className="absolute bottom-4 left-4">
+            <p className="text-white/90 text-sm font-medium">{city.tagline}</p>
+          </div>
         </div>
-        <div className="absolute bottom-4 left-4">
-          <p className="text-white/90 text-sm font-medium">{city.tagline}</p>
-        </div>
-      </div>
+      </Link>
 
       <CardHeader className="pb-3">
-        <div className="flex justify-between items-center">
+        <div className="flex w-full justify-between items-center">
           <Button
             variant="ghost"
             size="sm"
@@ -86,8 +89,8 @@ export default function CityCard({ city }: CityCardProps) {
             className="h-8 px-2"
             onClick={handleDislike}
           >
-            <ThumbsDown className={`w-4 h-4 mr-1 ${userChoice === 'dislike' ? 'text-gray-500 fill-gray-500' : ''}`} />
             {currentDislikes}
+            <ThumbsDown className={`w-4 h-4 ml-1 ${userChoice === 'dislike' ? 'text-gray-500 fill-gray-500' : ''}`} />
           </Button>
         </div>
       </CardHeader>
